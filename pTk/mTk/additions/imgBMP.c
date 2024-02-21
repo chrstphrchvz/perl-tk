@@ -57,12 +57,12 @@ static int CommonWriteBMP _ANSI_ARGS_((Tcl_Interp *interp, MFile *handle,
 	Tk_PhotoImageBlock *blockPtr));
 static void putint _ANSI_ARGS_((MFile *handle, int i));
 
-static int ChnMatchBMP(chan, fileName, format, widthPtr, heightPtr, interp)
-    Tcl_Channel chan;
-    Tcl_Obj *fileName;
-    Tcl_Obj *format;
-    int *widthPtr, *heightPtr;
-    Tcl_Interp *interp;
+static int ChnMatchBMP(
+    Tcl_Channel chan,
+    Tcl_Obj *fileName,
+    Tcl_Obj *format,
+    int *widthPtr, int *heightPtr,
+    Tcl_Interp *interp)
 {
     MFile handle;
 
@@ -74,11 +74,11 @@ static int ChnMatchBMP(chan, fileName, format, widthPtr, heightPtr, interp)
     return CommonMatchBMP(&handle, widthPtr, heightPtr, NULL, NULL, NULL, NULL);
 }
 
-static int ObjMatchBMP(data, format, widthPtr, heightPtr, interp)
-    Tcl_Obj *data;
-    Tcl_Obj *format;
-    int *widthPtr, *heightPtr;
-    Tcl_Interp *interp;
+static int ObjMatchBMP(
+    Tcl_Obj *data,
+    Tcl_Obj *format,
+    int *widthPtr, int *heightPtr,
+    Tcl_Interp *interp)
 {
     MFile handle;
 
@@ -90,11 +90,11 @@ static int ObjMatchBMP(data, format, widthPtr, heightPtr, interp)
     return CommonMatchBMP(&handle, widthPtr, heightPtr, NULL, NULL, NULL, NULL);
 }
 
-static int CommonMatchBMP(handle, widthPtr, heightPtr, colorMap, numBits, numCols, comp)
-    MFile *handle;
-    int *widthPtr, *heightPtr;
-    unsigned char **colorMap;
-    int *numBits, *numCols, *comp;
+static int CommonMatchBMP(
+    MFile *handle,
+    int *widthPtr, int *heightPtr,
+    unsigned char **colorMap,
+    int *numBits, int *numCols, int *comp)
 {
     unsigned char buf[28];
     int c,i, compression, nBits, clrUsed, offBits;
@@ -160,16 +160,15 @@ static int CommonMatchBMP(handle, widthPtr, heightPtr, colorMap, numBits, numCol
     return 1;
 }
 
-static int ChnReadBMP(interp, chan, fileName, format, imageHandle,
-	destX, destY, width, height, srcX, srcY)
-    Tcl_Interp *interp;
-    Tcl_Channel chan;
-    Tcl_Obj *fileName;
-    Tcl_Obj *format;
-    Tk_PhotoHandle imageHandle;
-    int destX, destY;
-    int width, height;
-    int srcX, srcY;
+static int ChnReadBMP(
+    Tcl_Interp *interp,
+    Tcl_Channel chan,
+    Tcl_Obj *fileName,
+    Tcl_Obj *format,
+    Tk_PhotoHandle imageHandle,
+    int destX, int destY,
+    int width, int height,
+    int srcX, int srcY)
 {
     MFile handle;
 
@@ -180,15 +179,14 @@ static int ChnReadBMP(interp, chan, fileName, format, imageHandle,
 	    width, height, srcX, srcY);
 }
 
-static int ObjReadBMP(interp, data, format, imageHandle,
-	destX, destY, width, height, srcX, srcY)
-    Tcl_Interp *interp;
-    Tcl_Obj *data;
-    Tcl_Obj *format;
-    Tk_PhotoHandle imageHandle;
-    int destX, destY;
-    int width, height;
-    int srcX, srcY;
+static int ObjReadBMP(
+    Tcl_Interp *interp,
+    Tcl_Obj *data,
+    Tcl_Obj *format,
+    Tk_PhotoHandle imageHandle,
+    int destX, int destY,
+    int width, int height,
+    int srcX, int srcY)
 {
     MFile handle;
 
@@ -206,14 +204,13 @@ typedef struct myblock {
 
 #define block bl.ck
 
-static int CommonReadBMP(interp, handle, imageHandle, destX, destY,
-	width, height, srcX, srcY)
-    Tcl_Interp *interp;
-    MFile *handle;
-    Tk_PhotoHandle imageHandle;
-    int destX, destY;
-    int width, height;
-    int srcX, srcY;
+static int CommonReadBMP(
+    Tcl_Interp *interp,
+    MFile *handle,
+    Tk_PhotoHandle imageHandle,
+    int destX, int destY,
+    int width, int height,
+    int srcX, int srcY)
 {
     myblock bl;
     int numBits, bytesPerLine, numCols, comp, x, y;
@@ -336,11 +333,11 @@ error:
     return TCL_ERROR;
 }
 
-static int ChnWriteBMP(interp, filename, format, blockPtr)
-    Tcl_Interp *interp;
-    char *filename;
-    Tcl_Obj *format;
-    Tk_PhotoImageBlock *blockPtr;
+static int ChnWriteBMP(
+    Tcl_Interp *interp,
+    char *filename,
+    Tcl_Obj *format,
+    Tk_PhotoImageBlock *blockPtr)
 {
     Tcl_Channel chan;
     MFile handle;
@@ -361,10 +358,10 @@ static int ChnWriteBMP(interp, filename, format, blockPtr)
     return result;
 }
 
-static int StringWriteBMP(interp, format, blockPtr)
-    Tcl_Interp *interp;
-    Tcl_Obj *format;
-    Tk_PhotoImageBlock *blockPtr;
+static int StringWriteBMP(
+    Tcl_Interp *interp,
+    Tcl_Obj *format,
+    Tk_PhotoImageBlock *blockPtr)
 {
     MFile handle;
     int result;
@@ -383,9 +380,9 @@ static int StringWriteBMP(interp, format, blockPtr)
     return result;
 }
 
-static void putint(handle, i)
-    MFile *handle;
-    int i;
+static void putint(
+    MFile *handle,
+    int i)
 {
     unsigned char buf[4];
     buf[0] = i;
@@ -395,10 +392,10 @@ static void putint(handle, i)
     ImgWrite(handle, (char *) buf, 4);
 }
 
-static int CommonWriteBMP(interp, handle, blockPtr)
-    Tcl_Interp *interp;
-    MFile *handle;
-    Tk_PhotoImageBlock *blockPtr;
+static int CommonWriteBMP(
+    Tcl_Interp *interp,
+    MFile *handle,
+    Tk_PhotoImageBlock *blockPtr)
 {
     int bperline, nbytes, ncolors, i, x, y, greenOffset, blueOffset, alphaOffset;
     unsigned char *imagePtr, *pixelPtr;
