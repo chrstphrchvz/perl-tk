@@ -110,8 +110,8 @@ static void     EventuallyDeleteImage _ANSI_ARGS_((ImageMaster *masterPtr,
  */
 
 void
-Tk_CreateOldImageType(typePtr)
-    Tk_ImageType *typePtr;      /* Structure describing the type.  All of
+Tk_CreateOldImageType(
+    Tk_ImageType *typePtr)      /* Structure describing the type.  All of
 				 * the fields except "nextPtr" must be filled
 				 * in by caller.  Must not have been passed
 				 * to Tk_CreateImageType previously. */
@@ -124,8 +124,8 @@ Tk_CreateOldImageType(typePtr)
 }
 
 void
-Tk_CreateImageType(typePtr)
-    Tk_ImageType *typePtr;      /* Structure describing the type.  All of
+Tk_CreateImageType(
+    Tk_ImageType *typePtr)      /* Structure describing the type.  All of
 				 * the fields except "nextPtr" must be filled
 				 * in by caller.  Must not have been passed
 				 * to Tk_CreateImageType previously. */
@@ -155,11 +155,11 @@ Tk_CreateImageType(typePtr)
  */
 
 int
-Tk_ImageObjCmd(clientData, interp, objc, objv)
-    ClientData clientData;      /* Main window associated with interpreter. */
-    Tcl_Interp *interp;         /* Current interpreter. */
-    int objc;                   /* Number of arguments. */
-    Tcl_Obj *CONST objv[];      /* Argument strings. */
+Tk_ImageObjCmd(
+    ClientData clientData,      /* Main window associated with interpreter. */
+    Tcl_Interp *interp,         /* Current interpreter. */
+    int objc,                   /* Number of arguments. */
+    Tcl_Obj *CONST objv[])      /* Argument strings. */
 {
     static CONST char *imageOptions[] = {
 	"create", "delete", "height", "inuse", "names", "type", "types",
@@ -481,18 +481,17 @@ Tk_ImageObjCmd(clientData, interp, objc, objv)
  */
 
 void
-Tk_ImageChanged(imageMaster, x, y, width, height, imageWidth,
-	imageHeight)
-    Tk_ImageMaster imageMaster; /* Image that needs redisplay. */
-    int x, y;                   /* Coordinates of upper-left pixel of
+Tk_ImageChanged(
+    Tk_ImageMaster imageMaster, /* Image that needs redisplay. */
+    int x, int y,               /* Coordinates of upper-left pixel of
 				 * region of image that needs to be
 				 * redrawn. */
-    int width, height;          /* Dimensions (in pixels) of region of
+    int width, int height,      /* Dimensions (in pixels) of region of
 				 * image to redraw.  If either dimension
 				 * is zero then the image doesn't need to
 				 * be redrawn (perhaps all that happened is
 				 * that its size changed). */
-    int imageWidth, imageHeight;/* New dimensions of image. */
+    int imageWidth, int imageHeight)/* New dimensions of image. */
 {
     ImageMaster *masterPtr = (ImageMaster *) imageMaster;
     Image *imagePtr;
@@ -524,8 +523,8 @@ Tk_ImageChanged(imageMaster, x, y, width, height, imageWidth,
  */
 
 CONST char *
-Tk_NameOfImage(imageMaster)
-    Tk_ImageMaster imageMaster;         /* Token for image. */
+Tk_NameOfImage(
+    Tk_ImageMaster imageMaster)         /* Token for image. */
 {
     ImageMaster *masterPtr = (ImageMaster *) imageMaster;
 
@@ -559,17 +558,17 @@ Tk_NameOfImage(imageMaster)
  */
 
 Tk_Image
-Tk_GetImage(interp, tkwin, name, changeProc, clientData)
-    Tcl_Interp *interp;         /* Place to leave error message if image
+Tk_GetImage(
+    Tcl_Interp *interp,         /* Place to leave error message if image
 				 * can't be found. */
-    Tk_Window tkwin;            /* Token for window in which image will
+    Tk_Window tkwin,            /* Token for window in which image will
 				 * be used. */
-    CONST char *name;           /* Name of desired image. */
-    Tk_ImageChangedProc *changeProc;
+    CONST char *name,           /* Name of desired image. */
+    Tk_ImageChangedProc *changeProc,
 				/* Procedure to invoke when redisplay is
 				 * needed because image's pixels or size
 				 * changed. */
-    ClientData clientData;      /* One-word argument to pass to damageProc. */
+    ClientData clientData)      /* One-word argument to pass to damageProc. */
 {
     Tcl_HashEntry *hPtr;
     ImageMaster *masterPtr;
@@ -620,8 +619,8 @@ Tk_GetImage(interp, tkwin, name, changeProc, clientData)
  */
 
 void
-Tk_FreeImage(image)
-    Tk_Image image;             /* Token for image that is no longer
+Tk_FreeImage(
+    Tk_Image image)             /* Token for image that is no longer
 				 * needed by a widget. */
 {
     Image *imagePtr = (Image *) image;
@@ -680,15 +679,15 @@ Tk_FreeImage(image)
  */
 
 int
-Tk_PostscriptImage(image, interp, tkwin, psinfo, x, y, width, height, prepass)
-    Tk_Image image;             /* Token for image to redisplay. */
-    Tcl_Interp *interp;
-    Tk_Window tkwin;
-    Tk_PostscriptInfo psinfo;   /* postscript info */
-    int x, y;                   /* Upper-left pixel of region in image that
+Tk_PostscriptImage(
+    Tk_Image image,             /* Token for image to redisplay. */
+    Tcl_Interp *interp,
+    Tk_Window tkwin,
+    Tk_PostscriptInfo psinfo,   /* postscript info */
+    int x, int y,               /* Upper-left pixel of region in image that
 				 * needs to be redisplayed. */
-    int width, height;          /* Dimensions of region to redraw. */
-    int prepass;
+    int width, int height,      /* Dimensions of region to redraw. */
+    int prepass)
 {
     Image *imagePtr = (Image *) image;
     int result;
@@ -775,18 +774,17 @@ Tk_PostscriptImage(image, interp, tkwin, psinfo, x, y, width, height, prepass)
  */
 
 void
-Tk_RedrawImage(image, imageX, imageY, width, height, drawable,
-	drawableX, drawableY)
-    Tk_Image image;             /* Token for image to redisplay. */
-    int imageX, imageY;         /* Upper-left pixel of region in image that
+Tk_RedrawImage(
+    Tk_Image image,             /* Token for image to redisplay. */
+    int imageX, int imageY,     /* Upper-left pixel of region in image that
 				 * needs to be redisplayed. */
-    int width, height;          /* Dimensions of region to redraw. */
-    Drawable drawable;          /* Drawable in which to display image
+    int width, int height,      /* Dimensions of region to redraw. */
+    Drawable drawable,          /* Drawable in which to display image
 				 * (window or pixmap).  If this is a pixmap,
 				 * it must have the same depth as the window
 				 * used in the Tk_GetImage call for the
 				 * image. */
-    int drawableX, drawableY;   /* Coordinates in drawable that correspond
+    int drawableX, int drawableY) /* Coordinates in drawable that correspond
 				 * to imageX and imageY. */
 {
     Image *imagePtr = (Image *) image;
@@ -1028,11 +1026,11 @@ TkDeleteAllImages(mainPtr)
  */
 
 ClientData
-Tk_GetImageMasterData(interp, name, typePtrPtr)
-    Tcl_Interp *interp;         /* Interpreter in which the image was
+Tk_GetImageMasterData(
+    Tcl_Interp *interp,         /* Interpreter in which the image was
 				 * created. */
-    CONST char *name;           /* Name of image. */
-    Tk_ImageType **typePtrPtr;  /* Points to location to fill in with
+    CONST char *name,           /* Name of image. */
+    Tk_ImageType **typePtrPtr)  /* Points to location to fill in with
 				 * pointer to type information for image. */
 {
     Tcl_HashEntry *hPtr;
@@ -1072,17 +1070,15 @@ struct Tk_Tile_
  Tk_TileChange *handlers;
 };
 
-static void             TileImageChanged _ANSI_ARGS_((ClientData clientData,
-			    int x, int y, int width, int height,
-			    int imgWidth, int imgHeight));
-
-void
-TileImageChanged(clientData, x, y, width, height, imgWidth, imgHeight)
-ClientData clientData;
-int x;
-int y;
-int width;
-int height;
+static void
+TileImageChanged(
+    ClientData clientData,
+    int x,
+    int y,
+    int width,
+    int height,
+    int imgWidth,
+    int imgHeight)
 {
     Tk_Tile tile = (Tk_Tile) clientData;
     Tk_TileChange *handler;
@@ -1133,10 +1129,10 @@ int height;
  *----------------------------------------------------------------------
  */
 Tk_Tile
-Tk_GetTile(interp, tkwin, imageName)
-    Tcl_Interp *interp;         /* Interpreter to report results back to */
-    Tk_Window tkwin;            /* Window on the same display as tile */
-    CONST char *imageName;      /* Name of image */
+Tk_GetTile(
+    Tcl_Interp *interp,         /* Interpreter to report results back to */
+    Tk_Window tkwin,            /* Window on the same display as tile */
+    CONST char *imageName)      /* Name of image */
 {
     Tk_Tile tile = (Tk_Tile) ckalloc(sizeof(struct Tk_Tile_));
     memset(tile,0,sizeof(*tile));
@@ -1166,8 +1162,8 @@ Tk_GetTile(interp, tkwin, imageName)
  *
  */
 void
-Tk_FreeTile(tile)
-    Tk_Tile tile;               /* Tile to be deleted */
+Tk_FreeTile(
+    Tk_Tile tile)               /* Tile to be deleted */
 {
  if (tile->image)
   Tk_FreeImage(tile->image);
@@ -1196,8 +1192,8 @@ Tk_FreeTile(tile)
  *----------------------------------------------------------------------
  */
 CONST char *
-Tk_NameOfTile(tile)
-    Tk_Tile tile;               /* Tile to query */
+Tk_NameOfTile(
+    Tk_Tile tile)               /* Tile to query */
 {
  if (tile)
   {
@@ -1220,8 +1216,8 @@ Tk_NameOfTile(tile)
  *----------------------------------------------------------------------
  */
 Pixmap
-Tk_PixmapOfTile(tile)
-    Tk_Tile tile;               /* Tile to query */
+Tk_PixmapOfTile(
+    Tk_Tile tile)               /* Tile to query */
 {
     if (tile) {
 	if (tile->image && tile->pixmap == None) {
@@ -1258,9 +1254,9 @@ Tk_PixmapOfTile(tile)
  *----------------------------------------------------------------------
  */
 void
-Tk_SizeOfTile(tile, widthPtr, heightPtr)
-    Tk_Tile tile;               /* Tile to query */
-    int *widthPtr, *heightPtr;  /* Returned dimensions of the tile (out) */
+Tk_SizeOfTile(
+    Tk_Tile tile,               /* Tile to query */
+    int *widthPtr, int *heightPtr)  /* Returned dimensions of the tile (out) */
 {
     if (tile) {
 	if (tile->image && tile->pixmap == None) {
@@ -1295,10 +1291,10 @@ Tk_SizeOfTile(tile, widthPtr, heightPtr)
  *----------------------------------------------------------------------
  */
 void
-Tk_SetTileChangedProc(tile, changeProc, clientData)
-    Tk_Tile tile;               /* Tile to query */
-    Tk_TileChangedProc *changeProc;
-    ClientData clientData;
+Tk_SetTileChangedProc(
+    Tk_Tile tile,               /* Tile to query */
+    Tk_TileChangedProc *changeProc,
+    ClientData clientData)
 {
     if (tile) {
 	Tk_TileChange **link = &tile->handlers;
@@ -1352,10 +1348,10 @@ Tk_SetTileChangedProc(tile, changeProc, clientData)
  */
 /*ARGSUSED*/
 void
-Tk_SetTSOrigin(tkwin, gc, x, y)
-    Tk_Window tkwin;
-    GC gc;
-    int x, y;
+Tk_SetTSOrigin(
+    Tk_Window tkwin,
+    GC gc,
+    int x, int y)
 {
     while (!Tk_TopWinHierarchy(tkwin)) {
 	x -= Tk_X(tkwin) + Tk_Changes(tkwin)->border_width;
