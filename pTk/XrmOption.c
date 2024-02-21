@@ -25,25 +25,25 @@ static char sccsid[] = "@(#) tkOption.c 1.41 95/06/25 15:30:42";
 #define XrmPermStringToQuark(x) XrmStringToQuark(x)
 
 static XrmDatabase
-XrmGetDatabase(display)
-Display *display;
+XrmGetDatabase(
+Display *display)
 {
  return (XrmDatabase) NULL;
 }
 
 static void
-XrmSetDatabase(display, db)
-Display *display;
-XrmDatabase db;
+XrmSetDatabase(
+Display *display,
+XrmDatabase db)
 {
 
 }
 
 static void
-XrmCombineFileDatabase(filename, target_db, override)
-char *filename;
-XrmDatabase *target_db;
-Bool override;
+XrmCombineFileDatabase(
+char *filename,
+XrmDatabase *target_db,
+Bool override)
 {
  XrmDatabase source_db = XrmGetFileDatabase(filename);
  if (override || !*target_db)
@@ -104,9 +104,9 @@ Qshow(FILE *f,char *lab,XrmQuarkList l)
 #endif
 
 static int
-SetupQuarks(winPtr,depth)
-TkWindow *winPtr;
-int depth;
+SetupQuarks(
+TkWindow *winPtr,
+int depth)
 {
  if (cachedWindow != NULL && cachedWindow->mainPtr == winPtr->mainPtr)
   {
@@ -169,11 +169,11 @@ int depth;
  */
 
 Tk_Uid
-Xrm_GetOption(tkwin, name, className)
-Tk_Window tkwin;                  /* Token for window that option is
+Xrm_GetOption(
+Tk_Window tkwin,                  /* Token for window that option is
                                      * associated with. */
-CONST char *name;                 /* Name of option. */
-CONST char *className;            /* Class of option.  NULL means there
+CONST char *name,                 /* Name of option. */
+CONST char *className)            /* Class of option.  NULL means there
                                      * is no class for this option:  just
                                      * check for name. */
 {
@@ -245,12 +245,12 @@ CONST char *className;            /* Class of option.  NULL means there
 
 #undef Xrm_AddOption
 void
-Xrm_AddOption(tkwin, name, value, priority)
-Tk_Window tkwin;                  /* Window token;  option will be associated
+Xrm_AddOption(
+Tk_Window tkwin,                  /* Window token;  option will be associated
                                      * with main window for this window. */
-CONST char *name;                       /* Multi-element name of option. */
-CONST char *value;                      /* String value for option. */
-int priority;                     /* Overall priority level to use for
+CONST char *name,                       /* Multi-element name of option. */
+CONST char *value,                      /* String value for option. */
+int priority)                     /* Overall priority level to use for
                                      * this option, such as TK_USER_DEFAULT_PRIO
                                      * or TK_INTERACTIVE_PRIO.  Must be between
                                      * 0 and TK_MAX_PRIO. */
@@ -290,12 +290,12 @@ int priority;                     /* Overall priority level to use for
  */
 
 int
-Xrm_OptionCmd(clientData, interp, argc, args)
-ClientData clientData;            /* Main window associated with
+Xrm_OptionCmd(
+ClientData clientData,            /* Main window associated with
                                      * interpreter. */
-Tcl_Interp *interp;               /* Current interpreter. */
-int argc;                         /* Number of arguments. */
-Tcl_Obj *CONST args[];                  /* Argument strings. */
+Tcl_Interp *interp,               /* Current interpreter. */
+int argc,                         /* Number of arguments. */
+Tcl_Obj *CONST args[])                  /* Argument strings. */
 {
  Tk_Window tkwin = (Tk_Window) clientData;
  size_t length;
@@ -430,8 +430,8 @@ Tcl_Obj *CONST args[];                  /* Argument strings. */
  */
 
 void
-XrmOptionDeadWindow(winPtr)
-register TkWindow *winPtr;        /* Window to be cleaned up. */
+XrmOptionDeadWindow(
+register TkWindow *winPtr)        /* Window to be cleaned up. */
 {
  /*
   * If this window was a main window, then delete its option
@@ -472,8 +472,8 @@ register TkWindow *winPtr;        /* Window to be cleaned up. */
  */
 #undef TkOptionClassChanged
 void
-XrmOptionClassChanged(winPtr)
-TkWindow *winPtr;                 /* Window whose class changed. */
+XrmOptionClassChanged(
+TkWindow *winPtr)                 /* Window whose class changed. */
 {
  if (winPtr == cachedWindow)
   {
@@ -509,9 +509,9 @@ TkWindow *winPtr;                 /* Window whose class changed. */
  */
 
 static int
-ParsePriority(interp, string)
-Tcl_Interp *interp;               /* Interpreter to use for error reporting. */
-char *string;                     /* Describes a priority level, either
+ParsePriority(
+Tcl_Interp *interp,               /* Interpreter to use for error reporting. */
+char *string)                     /* Describes a priority level, either
                                      * symbolically or numerically. */
 {
  int priority,
@@ -578,12 +578,12 @@ char *string;                     /* Describes a priority level, either
  */
 
 static int
-ReadOptionFile(interp, tkwin, fileName, priority)
-Tcl_Interp *interp;               /* Interpreter to use for reporting results. */
-Tk_Window tkwin;                  /* Token for window:  options are entered
+ReadOptionFile(
+Tcl_Interp *interp,               /* Interpreter to use for reporting results. */
+Tk_Window tkwin,                  /* Token for window:  options are entered
                                      * for this window's main window. */
-char *fileName;                   /* Name of file containing options. */
-int priority;                     /* Priority level to use for options in
+char *fileName,                   /* Name of file containing options. */
+int priority)                     /* Priority level to use for options in
                                      * this file, such as TK_USER_DEFAULT_PRIO
                                      * or TK_INTERACTIVE_PRIO.  Must be between
                                      * 0 and TK_MAX_PRIO. */
@@ -638,8 +638,8 @@ int priority;                     /* Priority level to use for options in
  */
 
 static void
-OptionInit(mainPtr)
-register TkMainInfo *mainPtr;     /* Top-level information about
+OptionInit(
+register TkMainInfo *mainPtr)     /* Top-level information about
                                      * window that isn't initialized
                                      * yet. */
 {
@@ -737,8 +737,8 @@ register TkMainInfo *mainPtr;     /* Top-level information about
  */
 
 static void
-ClearOptionTree(mainPtr)
-TkMainInfo *mainPtr;
+ClearOptionTree(
+TkMainInfo *mainPtr)
 {
  if (mainPtr->optionRootPtr)
   {
@@ -749,8 +749,8 @@ TkMainInfo *mainPtr;
 #endif
 
 void
-Xrm_import(class)
-char *class;
+Xrm_import(
+char *class)
 {
 #if !defined(__WIN32__) && !defined(_WIN32) && !defined(__PM__)
  /* This is sneaky - we patch up the function tables so
