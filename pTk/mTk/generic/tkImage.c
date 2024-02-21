@@ -840,10 +840,10 @@ Tk_RedrawImage(
  */
 
 void
-Tk_SizeOfImage(image, widthPtr, heightPtr)
-    Tk_Image image;             /* Token for image whose size is wanted. */
-    int *widthPtr;              /* Return width of image here. */
-    int *heightPtr;             /* Return height of image here. */
+Tk_SizeOfImage(
+    Tk_Image image,             /* Token for image whose size is wanted. */
+    int *widthPtr,              /* Return width of image here. */
+    int *heightPtr)             /* Return height of image here. */
 {
     Image *imagePtr = (Image *) image;
 
@@ -871,10 +871,10 @@ Tk_SizeOfImage(image, widthPtr, heightPtr)
  */
 
 void
-Tk_DeleteImage(interp, name)
-    Tcl_Interp *interp;         /* Interpreter in which the image was
+Tk_DeleteImage(
+    Tcl_Interp *interp,         /* Interpreter in which the image was
 				 * created. */
-    CONST char *name;           /* Name of image. */
+    CONST char *name)           /* Name of image. */
 {
     Tcl_HashEntry *hPtr;
     TkWindow *winPtr;
@@ -909,8 +909,8 @@ Tk_DeleteImage(interp, name)
  */
 
 static void
-DeleteImage(masterPtr)
-    ImageMaster *masterPtr;     /* Pointer to main data structure for image. */
+DeleteImage(
+    ImageMaster *masterPtr)     /* Pointer to main data structure for image. */
 {
     Image *imagePtr;
     Tk_ImageType *typePtr;
@@ -956,9 +956,9 @@ DeleteImage(masterPtr)
  */
 
 static void
-EventuallyDeleteImage(masterPtr, forgetHashEntryNow)
-    ImageMaster *masterPtr;     /* Pointer to main data structure for image. */
-    int forgetHashEntryNow;
+EventuallyDeleteImage(
+    ImageMaster *masterPtr,     /* Pointer to main data structure for image. */
+    int forgetHashEntryNow)
 {
     if (forgetHashEntryNow) {
 	masterPtr->hPtr = NULL;
@@ -990,8 +990,8 @@ EventuallyDeleteImage(masterPtr, forgetHashEntryNow)
  */
 
 void
-TkDeleteAllImages(mainPtr)
-    TkMainInfo *mainPtr;        /* Structure describing application that is
+TkDeleteAllImages(
+    TkMainInfo *mainPtr)        /* Structure describing application that is
 				 * going away. */
 {
     Tcl_HashSearch search;
