@@ -629,7 +629,15 @@ Tcl_GetByteArrayFromObj(Tcl_Obj * objPtr, int * lengthPtr)
   {
    STRLEN len;
    unsigned char *s = SvPV(objPtr, len);
-   *lengthPtr = len;
+   if (len > PERL_INT_MAX) {
+    /* Caller asked for an int length, but true length is outside
+     * the int range. */
+
+    *lengthPtr = 0;
+    return NULL;
+   } else {
+    *lengthPtr = (int) len;
+   }
    return s;
   }
  else
